@@ -171,7 +171,7 @@ jobs:
         run: packaging/windows/package.ps1 -Version '${{ needs.prepare.outputs.version }}' -Step Build
       - name: Sign tabtenderd.exe
         if: needs.prepare.outputs.sign_windows == 'true'
-        uses: azure/artifact-signing-action@v2
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2
         with:
           azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
